@@ -1,0 +1,13 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Generator</title>
+</head>
+<body>
+    <div>
+        <img src="@Url.Action("GenerateRandomQRCode", "QRCode")" alt="QR Code" />
+    </div>
+    <center><a href="~/Home/GenerateRandomQRCode?email=@Model.email" class="btn btn-danger"> QR Code</a></center>
+
+</body>
+</html>

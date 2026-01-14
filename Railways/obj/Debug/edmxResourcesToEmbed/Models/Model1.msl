@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="toursmModelStoreContainer" CdmEntityContainer="toursmEntities">
+    <EntitySetMapping Name="bookings">
+      <EntityTypeMapping TypeName="toursmModel.booking">
+        <MappingFragment StoreEntitySet="booking">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="adultNo" ColumnName="adultNo" />
+          <ScalarProperty Name="kideNo" ColumnName="kideNo" />
+          <ScalarProperty Name="idcard" ColumnName="idcard" />
+          <ScalarProperty Name="tripid" ColumnName="tripid" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="tripName" ColumnName="tripName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="customers">
+      <EntityTypeMapping TypeName="toursmModel.customer">
+        <MappingFragment StoreEntitySet="customer">
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="nationality" ColumnName="nationality" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Trips">
+      <EntityTypeMapping TypeName="toursmModel.Trip">
+        <MappingFragment StoreEntitySet="Trips">
+          <ScalarProperty Name="People_determination" ColumnName="People_determination" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="tripName" ColumnName="tripName" />
+          <ScalarProperty Name="childprice" ColumnName="childprice" />
+          <ScalarProperty Name="adultchild" ColumnName="adultchild" />
+          <ScalarProperty Name="time" ColumnName="time" />
+          <ScalarProperty Name="date" ColumnName="date" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

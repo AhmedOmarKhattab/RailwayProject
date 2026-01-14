@@ -1,0 +1,277 @@
+﻿@model Railways.Models.allproject
+
+@{
+    Layout = null;
+}
+
+<head>
+    <meta charset="utf-8">
+    <title>TRAVELER - Free Travel Website Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="~/Content/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="~/Content/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="~/Content/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="~/Content/css/style.css" rel="stylesheet">
+    <style>
+        .containerr {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f2f2f2;
+            border-radius: 5px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        buttonn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<div class="container-fluid position-relative nav-bar p-0">
+    <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+        <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+            <a href="" class="navbar-brand">
+                <img src="~/img/trianLogo-removebg-preview.png" width="100" height="100" />
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                <div class="navbar-nav ml-auto py-0">
+                    <a href="~/Home/login" class="nav-item nav-link ">تسجيل خروج</a>
+                    <a href="~/Home/bookingList?email=@Model.email" class="nav-item nav-link">التذاكر المحجوزة</a>
+                    <a href="~/Home/Service?email=@Model.email" class="nav-item nav-link">الخدمات</a>
+
+                    <a href="~/Home/Index?email=@Model.email" class="nav-item nav-link active">الرئيسية</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>
+
+
+
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Booking</h6>
+            <h1>قائمة حجوزات</h1>
+        </div>
+        <div class="row">
+            @if (Model.booklists.Count == 0)
+            {
+                <h1 align="center">لا توجد حجوزات</h1>
+            }
+            else
+            {
+                foreach (var item in Model.booklists)
+                {
+                    <div class="col-lg-12 col-md-6 mb-4">
+                        <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                            <i class="fa fa-2x fa-route mx-auto mb-4"></i>
+                            <h5 class="mb-2">رقم الرحلة: @item.tripid</h5>
+                            <h5 class="mb-2">وجهة الرحلة: @item.TripName</h5>
+
+                            <h5 class="mb-2">أسم صاحب الحجز: @item.name</h5>
+                            <h5 class="mb-2">رقم الهاتف: @item.phone</h5>
+                            <h5 class="mb-2">الرقم القومى: @item.idcard</h5>
+                            <h5 class="mb-2">عدد المسافرين البالغين: @item.adultage</h5>
+                            <h5 class="mb-2"> عدد المسافريين الاطفال : @item.kideage</h5>
+                            <center><a href="~/Home/deletebooking?bookid=@item.Id&&email=@Model.email" class="btn btn-danger">الغاء الحجز</a></center><br />
+                            @*<center><a href="~/Home/GenerateRandomQRCode?email=@Model.email" class="btn btn-danger"> QR Code</a></center>*@
+
+                        </div>
+                    </div>
+                }
+                <hr />
+                <div class="containerr">
+
+                    <div class="bg-white mb-3" style="padding: 30px;" dir="rtl">
+                        <h4 align="center" class="text-uppercase mb-4" style="letter-spacing: 5px;">بيانات الدفع</h4>
+                        <h4 align="center" class="text-uppercase mb-4" style="letter-spacing: 5px;"> الدفع من خلال الفيزا</h4>
+
+                        @using (Html.BeginForm("pay", "Home", FormMethod.Post, new { name = "ss", enctype = "multipart/form-data" }))
+                        {
+                            @Html.HiddenFor(x=>x.email)
+                            <form dir="rtl">
+                                <div class="form-group">
+                                    <p align="right">رقم الكارت  </p>
+                                    <input  name="name" maxlength="14" type="text" class="form-control" placeholder="---- ---- ----" id="name" required />
+                                </div>
+                                <div class="form-group">
+                                    <p align="right">تاريخ الصلاحية للكارت  </p>
+                                    <input name="phone" type="text" class="form-control" id="email" placeholder="--/--" required>
+                                </div>
+                                <div class="form-group">
+                                    <p align="right">CVV  </p>
+                                    <input name="idcard" type="text" class="form-control" id="website" placeholder="---" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <p align="right">الايميل </p>
+                                    <input name="adultage" type="email" class="form-control" id="website" required>
+                                </div>
+
+                             
+
+                                <center><button type="submit" class="btn btn-danger">تاكيد الدفع</button></center>
+
+                            </form>
+                        }
+                        </div>
+                </div>
+                <div class="containerr">
+
+                    <div class="bg-white mb-3" style="padding: 30px;" dir="rtl">
+                        <h4 align="center" class="text-uppercase mb-4" style="letter-spacing: 5px;"> يمكن الدفع من خلال فودافون كاش من خلال</h4>
+
+                        <form dir="rtl">
+                            <div class="form-group">
+                                <h1 align="center">01084656466  </h1>
+                            </div>
+                          
+
+                            @*<button class="btn btn-success" onclick="showAlert()"> تاكيد الدفع</button>*@
+
+                        </form>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+</div>
+<div class="container-fluid bg-dark footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-3 col-md-6" dir="rtl">
+                <h2 class="fw-bold text-primary mb-4" align="center">من نحن</h2>
+                <p style="color:white" align="justify">
+                    نحن موقع بيع تذاكر السكك حيث نوفر جميع التذاكر لجميع الاعمار مثل ذو الاحتياجات الخاصه والاطفال والكبار باسعار مختلفه 
+                </p>
+                @*<div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-square btn-outline-light rounded-circle me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>*@
+            </div>
+            <div class="col-lg-3 col-md-6" dir="rtl">
+                <h2 align="center" style="color:white">تواصل معانا</h2>
+                <p style="color:white" align="center">
+                   من خلال الارقام الاتية
+                </p>
+                <p style="color:white"><i class="fa fa-map-marker-alt me-3"></i></p>
+                <p align="center" style="color:white"><i class="fa fa-phone-alt me-3"></i>01229812009</p>
+                <p style="color:white" align="center"><i class="fa fa-envelope me-3"></i>zm@gmail.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h2 align="center" style="color:white">اللينكات</h2>
+
+
+
+
+
+                <center>
+                    <a href="~/admin/bookList" class="nav-item nav-link">قائمة الحجوزات</a>
+                </center>
+
+
+                <center>
+                    <a href="~/admin/userlist" class="nav-item nav-link">قائمة المستخدمين</a>
+                </center>
+                <center>
+                    <a href="~/admin/addtrip" class="nav-item nav-link active">اضافة الرحلات</a>
+                </center>
+               
+
+
+
+
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 align="center" class="text-light mb-4">الهدف من الموقع</h4>
+                <p align="right" style="color:white">تسهيل عمليه الحجز </p>
+                <p align="right" style="color:white">توفير عدد التذاكر لكل فئه  </p>
+                <p align="right" style="color:white">تقليل الازدحام في الاماكن والمكاتب المخصصة للحجوزات</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+    <div class="row">
+        <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
+            <p class="m-0 text-white-50">
+            
+            </p>
+        </div>
+        <div class="col-lg-6 text-center text-md-right">
+            <p class="m-0 text-white-50">
+               
+            </p>
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="lib/tempusdominus/js/moment.min.js"></script>
+<script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+<script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+<!-- Contact Javascript File -->
+<script src="mail/jqBootstrapValidation.min.js"></script>
+<script src="mail/contact.js"></script>
+
+<!-- Template Javascript -->
+<script src="js/main.js"></script>

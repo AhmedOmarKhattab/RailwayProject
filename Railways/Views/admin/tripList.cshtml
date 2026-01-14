@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Railways.Models.Trip>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<table class="table" border="6" dir="rtl">
+    <tr>
+        <th>
+            وجهة الرحلة
+        </th>
+        <th>
+            تاريخ الرحلة
+        </th>
+
+        <th>
+            سعر التذكرة للطفل
+        </th>
+        <th>
+            سعر التذكرة للبالغ
+        </th>
+        <th>
+            سعر التذكرة ذو الاعاقة
+        </th>
+        <th>
+            التوقيت
+        </th>
+
+        
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.tripName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.date)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.childprice)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.adultchild)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.People_determination)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.time)
+        </td>
+
+
+        <td>
+
+            @Html.ActionLink("حذف الرحلة", "Deletetrip", new { tripid = item.Id })
+        </td>
+    </tr>
+}
+
+</table>
