@@ -1,85 +1,514 @@
-﻿
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="utf-8">
-    <title>TRAVELER - Free Travel Website Template</title>
+    <title>لوحة التحكم - نظام حجز السكك الحديدية</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
 
     <!-- Favicon -->
     <link href="~/Content/img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="/Content/FontAwesome/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="~/Content/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="~/Content/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Bootstrap RTL -->
+    <link href="/Content/bootstrap.rtl.min.css" rel="stylesheet">
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="~/Content/css/style.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="~/Content/css/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+            .navbar-modern.scrolled {
+                padding: 0.3rem 0;
+                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .railway-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .logo-icon i {
+                color: white;
+                font-size: 1.8rem;
+            }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+            .logo-text .main-text {
+                font-size: 1.3rem;
+                font-weight: 900;
+                color: var(--dark-color);
+                font-family: 'Cairo', sans-serif;
+            }
+
+            .logo-text .sub-text {
+                font-size: 0.75rem;
+                color: #64748b;
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+        .railway-logo:hover .logo-icon {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .navbar-modern.scrolled .logo-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .navbar-modern.scrolled .logo-text .main-text {
+            font-size: 1.1rem;
+        }
+
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 600;
+            margin: 0 0.6rem;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0 !important;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 3px;
+                bottom: -5px;
+                right: 50%;
+                background: var(--gradient-1);
+                transition: all 0.3s ease;
+            }
+
+            .nav-link:hover::after,
+            .nav-link.active::after {
+                width: 100%;
+                right: 0;
+            }
+
+            .nav-link:hover {
+                color: var(--primary-color) !important;
+            }
+
+        /* Admin badge on navbar */
+        .admin-badge {
+            background: var(--gradient-1);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            margin-right: 0.5rem;
+        }
+
+        /* ===== ADMIN HERO STRIP ===== */
+        .admin-hero {
+            background: var(--gradient-1);
+            padding: 2rem 0;
+            color: white;
+        }
+
+        .admin-hero-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-hero h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .admin-hero p {
+            opacity: 0.85;
+            margin: 0.2rem 0 0;
+            font-size: 0.95rem;
+        }
+
+        .admin-quick-links {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+            .quick-link:hover {
+                background: rgba(255,255,255,0.3);
+                color: white;
+                transform: translateY(-3px);
+            }
+
+        /* ===== MAIN CONTENT ===== */
+        .admin-content {
+            padding: 3rem 0 4rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            flex: 1;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 2.5rem 0 1rem;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+            .footer-links li {
+                margin-bottom: 0.7rem;
+                color: rgba(255,255,255,0.7);
+                font-size: 0.9rem;
+            }
+
+            .footer-links a {
+                color: rgba(255,255,255,0.7);
+                text-decoration: none;
+                transition: color 0.3s ease;
+                font-size: 0.9rem;
+            }
+
+                .footer-links a:hover {
+                    color: white;
+                }
+
+        .social-icons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+            .social-icon:hover {
+                background: var(--primary-color);
+                transform: translateY(-4px);
+                color: white;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+            .scroll-top.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .scroll-top:hover {
+                transform: translateY(-5px);
+            }
+
+        @@media (max-width: 768px) {
+            .admin-hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .admin-quick-links {
+                justify-content: flex-start;
+            }
+        }
+    </style>
 </head>
-<div class="container-fluid position-relative nav-bar p-0" dir="rtl">
-    <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
-        <nav dir="rtl" class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
-            <a href="" class="navbar-brand">
-                <img src="~/img/trianLogo-removebg-preview.png" width="100" height="100" />
-            </a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-modern">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
-                <div class="navbar-nav ml-auto py-0">
-                    <a href="~/admin/Index" class="nav-item nav-link active"> الرئيسية</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto align-items-center">
+                    <li class="nav-item">
+                        <span class="admin-badge"><i class="fas fa-shield-alt me-1"></i>أدمن</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/admin/Index">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/admin/bookList">قائمة الحجوزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/admin/userlist">قائمة المستخدمين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/admin/addtrip">إضافة الرحلات</a>
+                    </li>
+                </ul>
+            </div>
+            <a class="navbar-brand ms-auto railway-logo" href="~/admin/Index">
+                <div class="logo-icon">
+                    <i class="fas fa-train"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="main-text">السكك الحديدية</span>
+                    <span class="sub-text">لوحة تحكم الأدمن</span>
+                </div>
+            </a>
+        </div>
+    </nav>
 
-                    <a href="~/admin/bookList" class="nav-item nav-link">قائمة الحجوزات</a>
-                    <a href="~/admin/userlist" class="nav-item nav-link">قائمة المستخدمين</a>
-
-                    <a href="~/admin/addtrip" class="nav-item nav-link active">اضافة الرحلات</a>
-
+    <!-- Admin Hero Strip -->
+    <div class="admin-hero">
+        <div class="container">
+            <div class="admin-hero-inner">
+                <div>
+                    <h2><i class="fas fa-tachometer-alt me-2"></i>لوحة التحكم</h2>
+                    <p>إدارة الرحلات والحجوزات والمستخدمين من مكان واحد</p>
+                </div>
+                <div class="admin-quick-links">
+                    <a href="~/admin/bookList" class="quick-link">
+                        <i class="fas fa-ticket-alt"></i> الحجوزات
+                    </a>
+                    <a href="~/admin/userlist" class="quick-link">
+                        <i class="fas fa-users"></i> المستخدمون
+                    </a>
+                    <a href="~/admin/addtrip" class="quick-link">
+                        <i class="fas fa-plus-circle"></i> إضافة رحلة
+                    </a>
                 </div>
             </div>
-        </nav>
-    </div>
-</div>
-
-
-
-<div class="container-fluid py-5">
-    <div class="container pt-5 pb-3">
-        @RenderBody()
-    </div>
-</div>
-
-
-<div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
-    <div class="row">
-        <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
-            
-            
-        </div>
-        <div class="col-lg-6 text-center text-md-right">
-           
         </div>
     </div>
-</div>
-<!-- Footer End -->
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-<script src="lib/easing/easing.min.js"></script>
-<script src="lib/owlcarousel/owl.carousel.min.js"></script>
-<script src="lib/tempusdominus/js/moment.min.js"></script>
-<script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
-<script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
 
-<!-- Contact Javascript File -->
-<script src="mail/jqBootstrapValidation.min.js"></script>
-<script src="mail/contact.js"></script>
+    <!-- Main Content -->
+    <main class="admin-content">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
 
-<!-- Template Javascript -->
-<script src="js/main.js"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-section">
+                    <h4>لوحة التحكم</h4>
+                    <p style="color:rgba(255,255,255,0.7); font-size:.9rem; line-height:1.8;">
+                        إدارة متكاملة لنظام حجز تذاكر السكك الحديدية
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط الإدارة</h4>
+                    <ul class="footer-links">
+                        <li><a href="~/admin/Index">الرئيسية</a></li>
+                        <li><a href="~/admin/bookList">قائمة الحجوزات</a></li>
+                        <li><a href="~/admin/userlist">قائمة المستخدمين</a></li>
+                        <li><a href="~/admin/addtrip">إضافة الرحلات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2"></i> info@railway.com</li>
+                        <li><i class="fas fa-phone me-2"></i> 01229812009</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> القاهرة، مصر</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>ساعات العمل</h4>
+                    <ul class="footer-links">
+                        <li>السبت - الخميس: 8:00 ص - 10:00 م</li>
+                        <li>الجمعة: 10:00 ص - 8:00 م</li>
+                        <li>خدمة العملاء: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 نظام حجز تذاكر السكك الحديدية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="~/Content/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="~/Content/js/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar-modern');
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        document.getElementById('scrollTop').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

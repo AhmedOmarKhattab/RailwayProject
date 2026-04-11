@@ -1,180 +1,791 @@
 ﻿@model Railways.Models.allproject
+
 @{
     Layout = null;
 }
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="utf-8">
-    <title>TRAVELER - Free Travel Website Template</title>
+    <title>الخدمات - نظام حجز السكك الحديدية</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
 
     <!-- Favicon -->
     <link href="~/Content/img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="/Content/FontAwesome/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="~/Content/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="~/Content/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Bootstrap RTL -->
+    <link href="/Content/bootstrap.rtl.min.css" rel="stylesheet">
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="~/Content/css/style.css" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="~/Content/css/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+            .navbar-modern.scrolled {
+                padding: 0.3rem 0;
+                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .railway-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .logo-icon i {
+                color: white;
+                font-size: 1.8rem;
+            }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+            .logo-text .main-text {
+                font-size: 1.3rem;
+                font-weight: 900;
+                color: var(--dark-color);
+                font-family: 'Cairo', sans-serif;
+            }
+
+            .logo-text .sub-text {
+                font-size: 0.75rem;
+                color: #64748b;
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+        .railway-logo:hover .logo-icon {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .navbar-modern.scrolled .logo-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .navbar-modern.scrolled .logo-text .main-text {
+            font-size: 1.1rem;
+        }
+
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 600;
+            margin: 0 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 3px;
+                bottom: -5px;
+                right: 50%;
+                background: var(--gradient-1);
+                transition: all 0.3s ease;
+            }
+
+            .nav-link:hover::after,
+            .nav-link.active::after {
+                width: 100%;
+                right: 0;
+            }
+
+            .nav-link:hover {
+                color: var(--primary-color) !important;
+            }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+            .page-hero h1 {
+                font-size: 3rem;
+                font-weight: 900;
+                margin-bottom: 0.75rem;
+                text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
+            }
+
+            .page-hero p {
+                font-size: 1.2rem;
+                opacity: 0.9;
+            }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+            .section-title h2 {
+                font-size: 2.8rem;
+                color: var(--dark-color);
+                margin-bottom: 1rem;
+            }
+
+            .section-title p {
+                font-size: 1.15rem;
+                color: #64748b;
+            }
+
+        /* ===== SERVICE CARDS ===== */
+        .services-section {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+
+            .service-card:hover {
+                transform: translateY(-15px);
+                box-shadow: 0 25px 65px rgba(0, 0, 0, 0.15);
+                border-color: var(--primary-color);
+            }
+
+        .service-icon {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .service-icon-1 {
+            background: var(--gradient-1);
+        }
+
+        .service-icon-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .service-icon-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .service-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        /* ===== EXTRA FEATURES SECTION ===== */
+        .extra-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .extra-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+            .extra-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 16px 50px rgba(0,0,0,0.13);
+            }
+
+        .extra-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .extra-icon-1 {
+            background: linear-gradient(135deg,#2563eb,#1e40af);
+        }
+
+        .extra-icon-2 {
+            background: linear-gradient(135deg,#10b981,#059669);
+        }
+
+        .extra-icon-3 {
+            background: linear-gradient(135deg,#f59e0b,#d97706);
+        }
+
+        .extra-icon-4 {
+            background: linear-gradient(135deg,#ef4444,#dc2626);
+        }
+
+        .extra-icon-5 {
+            background: linear-gradient(135deg,#8b5cf6,#6d28d9);
+        }
+
+        .extra-icon-6 {
+            background: linear-gradient(135deg,#06b6d4,#0891b2);
+        }
+
+        .extra-text h5 {
+            font-size: 1.15rem;
+            color: var(--dark-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .extra-text p {
+            color: #64748b;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ===== STATS BANNER ===== */
+        .stats-section {
+            padding: 5rem 0;
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+            .footer-links li {
+                margin-bottom: 0.8rem;
+                color: rgba(255, 255, 255, 0.7);
+            }
+
+            .footer-links a {
+                color: rgba(255, 255, 255, 0.7);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+                .footer-links a:hover {
+                    color: white;
+                }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .social-icon:hover {
+                background: var(--primary-color);
+                transform: translateY(-5px);
+                color: white;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+            .scroll-top.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .scroll-top:hover {
+                transform: translateY(-5px);
+            }
+
+        /* ===== RESPONSIVE ===== */
+        @@media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
 </head>
-<div class="container-fluid position-relative nav-bar p-0">
-    <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
-        <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
-            <a href="" class="navbar-brand">
-                <img src="~/img/trianLogo-removebg-preview.png" width="100" height="100" />
-            </a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-modern">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
-                <div class="navbar-nav ml-auto py-0">
-                    <a href="~/Home/login" class="nav-item nav-link ">تسجيل خروج</a>
-                    <a href="~/Home/bookingList?email=@Model.email" class="nav-item nav-link">التذاكر المحجوزة</a>
-                    <a href="~/Home/Service?email=@Model.email" class="nav-item nav-link">الخدمات</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/Index?email=@Model.email">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/myaccount?email=@Model.email">حساب العميل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/Home/Service?email=@Model.email">الخدمات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/bookingList?email=@Model.email">التذاكر المحجوزة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/login">تسجيل خروج</a>
+                    </li>
+                </ul>
+            </div>
+            <a class="navbar-brand ms-auto railway-logo" href="#">
+                <div class="logo-icon">
+                    <i class="fas fa-train"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="main-text">السكك الحديدية</span>
+                    <span class="sub-text">نظام الحجز الإلكتروني</span>
+                </div>
+            </a>
+        </div>
+    </nav>
 
-                    <a href="~/Home/Index?email=@Model.email" class="nav-item nav-link active">الرئيسية</a>
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container" data-aos="fade-up">
+            <h1><i class="fas fa-concierge-bell me-3"></i>الخدمات</h1>
+            <p>نقدم لك أفضل الخدمات لتجربة سفر مريحة وسهلة</p>
+        </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>الخدمات التي يوفرها الموقع</h2>
+                <p>منصة متكاملة تلبي جميع احتياجات المسافر</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-card">
+                        <div class="service-icon service-icon-1">
+                            <i class="fas fa-train"></i>
+                        </div>
+                        <h4>خدمة حجز تذكرة</h4>
+                        <p>يوفر الموقع مجموعة كبيرة من الرحلات ويعرض أسعار التذاكر لكل رحلة بشكل واضح وشفاف</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon service-icon-2">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h4>خدمة الحجوزات</h4>
+                        <p>يسمح الموقع للعملاء بحجز تذكرة أونلاين بكل سهولة وأمان دون الحاجة للتوجه شخصياً</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon service-icon-3">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>خدمات استعلامات</h4>
+                        <p>يوفر الموقع بيانات الرحلات التي توفرها خطوط السكة الحديد بصورة محدّثة ودقيقة</p>
+                    </div>
                 </div>
             </div>
-        </nav>
-    </div>
-</div>
-
-
-<div class="container-fluid py-5">
-    <div class="container pt-5 pb-3">
-        <div class="text-center mb-3 pb-3">
-            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Services</h6>
-            <h1>الخدمات التى يوفرها الموقع</h1>
         </div>
-        <div class="row">
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="service-item bg-white text-center mb-2 py-5 px-4">
-                    @*<i class="fa fa-2x fa-route mx-auto mb-4"></i>*@
-                    <img src="~/img/serivce-removebg-preview.png" width="240" height="110" />
-                    <h5 class="mb-2">خدمة حجز تذكرة </h5>
-                    <p class="m-0">يوفر الموقع مجموعة كبيرة من الرحلات ويعرض اسعار التذاكر لكل رحلة</p>
+    </section>
 
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stat-card">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">رحلة يومية</span>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="service-item bg-white text-center mb-2 py-5 px-4">
-                    @*<i class="fa fa-2x fa-ticket-alt mx-auto mb-4"></i>*@
-                    <img src="~/img/489848-removebg-preview.png" width="100" /><br />
-                    <h5 class="mb-2">خدمة الحجوزات </h5>
-                    <p class="m-0">يسمح الموقع للعملاء لحجز تذكرة اونلاين</p>
-                    <br />
-
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">عميل سعيد</span>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-4 col-md-6 mb-4">
-                <div class="service-item bg-white text-center mb-2 py-5 px-4">
-                    @*<i class="fa fa-2x fa-hotel mx-auto mb-4"></i>*@
-                    <img src="~/img/query-removebg-preview.png" width="100" />
-                    <h5 class="mb-2">خدمات استعلامات</h5>
-                    <p class="m-0">يوفر الموقع بيانات الرحلات التى توفرها خط السكة الحديد</p>
-                    <br />
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">محطة</span>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">خدمة متواصلة</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
+    </section>
 
-
-<div class="container-fluid bg-dark footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
-    <div class="container py-5">
-        <div class="row g-5">
-            <div class="col-lg-3 col-md-6" dir="rtl">
-                <h2 class="fw-bold text-primary mb-4" align="center">من نحن</h2>
-                <p style="color:white" align="justify">
-                    نحن موقع بيع تذاكر السكك حيث نوفر جميع التذاكر لجميع الاعمار مثل ذو الاحتياجات الخاصه والاطفال والكبار باسعار مختلفه
-                </p>
-                @*<div class="d-flex pt-2">
-                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href=""><i class="fab fa-twitter"></i></a>
-                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href=""><i class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-square btn-outline-light rounded-circle me-1" href=""><i class="fab fa-youtube"></i></a>
-                        <a class="btn btn-square btn-outline-light rounded-circle me-0" href=""><i class="fab fa-linkedin-in"></i></a>
-                    </div>*@
+    <!-- Extra Features Section -->
+    <section class="extra-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>مميزات إضافية</h2>
+                <p>كل ما تحتاجه في منصة واحدة متكاملة</p>
             </div>
-            <div class="col-lg-3 col-md-6" dir="rtl">
-                <h2 align="center" style="color:white">تواصل معانا</h2>
-                <p style="color:white" align="center">
-                    من خلال الارقام الاتية
-                </p>
-                <p style="color:white"><i class="fa fa-map-marker-alt me-3"></i></p>
-                <p align="center" style="color:white"><i class="fa fa-phone-alt me-3"></i>01229812009</p>
-                <p style="color:white" align="center"><i class="fa fa-envelope me-3"></i>zm@gmail.com</p>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <h2 align="center" style="color:white">اللينكات</h2>
-
-
-
-
-
-                <center>
-                    <a href="~/admin/bookList" class="nav-item nav-link">قائمة الحجوزات</a>
-                </center>
-
-
-                <center>
-                    <a href="~/admin/userlist" class="nav-item nav-link">قائمة المستخدمين</a>
-                </center>
-                <center>
-                    <a href="~/admin/addtrip" class="nav-item nav-link active">اضافة الرحلات</a>
-                </center>
-
-
-
-
-
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <h4 align="center" class="text-light mb-4">الهدف من الموقع</h4>
-                <p align="right" style="color:white">تسهيل عمليه الحجز </p>
-                <p align="right" style="color:white">توفير عدد التذاكر لكل فئه  </p>
-                <p align="right" style="color:white">تقليل الازدحام في الاماكن والمكاتب المخصصة للحجوزات</p>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="extra-card">
+                        <div class="extra-icon extra-icon-1">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="extra-text">
+                            <h5>دفع آمن ومتعدد</h5>
+                            <p>ادفع بالفيزا أو فودافون كاش بأمان تام وسرعة عالية</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="extra-card">
+                        <div class="extra-icon extra-icon-2">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="extra-text">
+                            <h5>تأكيد فوري</h5>
+                            <p>استلم تأكيد حجزك فور إتمام عملية الدفع مباشرة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="extra-card">
+                        <div class="extra-icon extra-icon-3">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="extra-text">
+                            <h5>أسعار تنافسية</h5>
+                            <p>أسعار مخفضة وعروض حصرية للحجوزات المبكرة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="extra-card">
+                        <div class="extra-icon extra-icon-4">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="extra-text">
+                            <h5>دعم فني 24/7</h5>
+                            <p>فريق الدعم الفني متاح على مدار الساعة لخدمتك</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="extra-card">
+                        <div class="extra-icon extra-icon-5">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="extra-text">
+                            <h5>متوافق مع الجوال</h5>
+                            <p>احجز من أي جهاز في أي وقت ومن أي مكان</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="extra-card">
+                        <div class="extra-icon extra-icon-6">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="extra-text">
+                            <h5>بيانات محمية</h5>
+                            <p>نحافظ على خصوصية بياناتك بأعلى معايير الأمان</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="0">
+                    <h4>عن الموقع</h4>
+                    <p style="color:rgba(255,255,255,0.7); line-height:1.9;">
+                        نظام حديث ومتطور لحجز تذاكر القطارات والسكك الحديدية بسهولة وأمان لجميع الفئات.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="100">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="~/Home/Index?email=@Model.email">الرئيسية</a></li>
+                        <li><a href="~/Home/Service?email=@Model.email">الخدمات</a></li>
+                        <li><a href="~/Home/bookingList?email=@Model.email">حجوزاتي</a></li>
+                        <li><a href="~/Home/myaccount?email=@Model.email">حسابي</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="200">
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2"></i> info@railway.com</li>
+                        <li><i class="fas fa-phone me-2"></i> 01229812009</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> القاهرة، مصر</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="300">
+                    <h4>ساعات العمل</h4>
+                    <ul class="footer-links">
+                        <li>السبت - الخميس: 8:00 ص - 10:00 م</li>
+                        <li>الجمعة: 10:00 ص - 8:00 م</li>
+                        <li>خدمة العملاء: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom mt-4">
+                <p>&copy; 2026 نظام حجز تذاكر السكك الحديدية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
     </div>
 
-</div>
-<div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
-    <div class="row">
-        <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
-            <p class="m-0 text-white-50">
-              
-            </p>
-        </div>
-        <div class="col-lg-6 text-center text-md-right">
-            <p class="m-0 text-white-50">
-             
-            </p>
-        </div>
-    </div>
-</div>
-<!-- Footer End -->
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-<script src="lib/easing/easing.min.js"></script>
-<script src="lib/owlcarousel/owl.carousel.min.js"></script>
-<script src="lib/tempusdominus/js/moment.min.js"></script>
-<script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
-<script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="~/Content/bootstrap.bundle.min.js"></script>
 
-<!-- Contact Javascript File -->
-<script src="mail/jqBootstrapValidation.min.js"></script>
-<script src="mail/contact.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="~/Content/js/aos.js"></script>
 
-<!-- Template Javascript -->
-<script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar-modern');
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        document.getElementById('scrollTop').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + '+';
+                }
+            }, 16);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        if (!isNaN(target)) {
+                            animateCounter(counter, target, 2000);
+                        }
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) observer.observe(statsSection);
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
