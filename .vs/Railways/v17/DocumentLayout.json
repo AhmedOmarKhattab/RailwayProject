@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\railways\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|solutionrelative:railways\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|d:\\projects\\c# projects\\core projects\\new folder (5)\\railways\\railways\\views\\home\\tripdetials.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|solutionrelative:railways\\views\\home\\tripdetials.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|d:\\projects\\c# projects\\core projects\\new folder (5)\\railways\\railways\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|d:\\projects\\c# projects\\core projects\\new folder (5)\\railways\\railways\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|solutionrelative:railways\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\railways\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|solutionrelative:railways\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|d:\\projects\\c# projects\\core projects\\new folder (5)\\railways\\railways\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|solutionrelative:railways\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{03C5AB69-98BF-43EC-9018-787A1F6B34FD}|Railways\\Railways.csproj|D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\railways\\views\\home\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -41,11 +49,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Railways\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Railways\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAIA2wJMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-11T11:54:04.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "tripdetials.cshtml",
+              "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\tripdetials.cshtml",
+              "RelativeDocumentMoniker": "Railways\\Views\\Home\\tripdetials.cshtml",
+              "ToolTip": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\tripdetials.cshtml",
+              "RelativeToolTip": "Railways\\Views\\Home\\tripdetials.cshtml",
+              "ViewState": "AgIAALADAAAAAAAAAIAzwLYDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T11:49:17.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "signup.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\signup.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Home\\signup.cshtml",
@@ -53,12 +87,11 @@
               "RelativeToolTip": "Railways\\Views\\Home\\signup.cshtml",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABUAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-05T13:18:58.89Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-05T13:18:58.89Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "login.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\login.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Home\\login.cshtml",
@@ -66,25 +99,24 @@
               "RelativeToolTip": "Railways\\Views\\Home\\login.cshtml",
               "ViewState": "AgIAAAoAAAAAAAAAAAAAABUAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-04T20:49:40.044Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-04T20:49:40.044Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Home\\Index.cshtml",
               "ToolTip": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "Railways\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAALEAAAAAAAAAAIAzwEAAAAAOAAAAAAAAAA==",
+              "ViewState": "AgIAALEAAAAAAAAAAIAzwLoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-01-04T19:29:10.489Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "Service.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\Service.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Home\\Service.cshtml",
@@ -92,12 +124,11 @@
               "RelativeToolTip": "Railways\\Views\\Home\\Service.cshtml",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABcDAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-02T18:06:41.99Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-02T18:06:41.99Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "dbo.customer.sql",
               "DocumentMoniker": "ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/D__NEW_FOLDER_PROJECT24_SOHILA_\u0627\u0644\u0633\u0643\u0643_\u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629_NEW_FOLDER_RAILWAYS_RAILWAYS_APP_DATA_TOURSM.MDF/True/SqlTable/dbo.customer.sql",
               "ToolTip": "ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/D__NEW_FOLDER_PROJECT24_SOHILA_\u0627\u0644\u0633\u0643\u0643_\u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629_NEW_FOLDER_RAILWAYS_RAILWAYS_APP_DATA_TOURSM.MDF/True/SqlTable/dbo.customer.sql",
@@ -106,7 +137,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "myaccount.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\myaccount.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Home\\myaccount.cshtml",
@@ -114,12 +145,11 @@
               "RelativeToolTip": "Railways\\Views\\Home\\myaccount.cshtml",
               "ViewState": "AgIAAPwBAAAAAAAAAAAswAgCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-02T18:06:42.258Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-02T18:06:42.258Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Shared\\_Layout.cshtml",
@@ -132,7 +162,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "bookingList.cshtml",
               "DocumentMoniker": "D:\\projects\\C# projects\\Core Projects\\New folder (5)\\Railways\\Railways\\Views\\Home\\bookingList.cshtml",
               "RelativeDocumentMoniker": "Railways\\Views\\Home\\bookingList.cshtml",
@@ -140,8 +170,7 @@
               "RelativeToolTip": "Railways\\Views\\Home\\bookingList.cshtml",
               "ViewState": "AgIAAFgCAAAAAAAAAAAswGcCAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-02T18:06:42.261Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-02T18:06:42.261Z"
             }
           ]
         }

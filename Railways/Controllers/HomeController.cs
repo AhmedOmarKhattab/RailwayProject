@@ -146,19 +146,19 @@ namespace Railways.Controllers
             b.idcard = bookModel.idcard;
             b.tripName = bookModel.tripName;
             b.tripid = bookModel.Id;
-            if (db.customers.Where(x => x.email == bookModel.email).SingleOrDefault() == null)
-            {
-                return RedirectToAction("tripdetials", new { mess = "الايميل الذى ادخلته غير صحيح", tripid = bookModel.Id, email = bookModel.email });
+            //if (db.customers.Where(x => x.email == bookModel.email).SingleOrDefault() == null)
+            //{
+            //    return RedirectToAction("tripdetials", new { mess = "الايميل الذى ادخلته غير صحيح", tripid = bookModel.Id, email = bookModel.email });
 
-            }
-            else
-            {
+                //}
+            //else
+            //{ 
                 b.email = bookModel.email;
                 db.bookings.Add(b);
                 db.SaveChanges();
                 return RedirectToAction("tripdetials", new { mess = "تم الحجز بنجاح", tripid = bookModel.Id, email = bookModel.email }); ;
 
-            }
+            //}
 
         }
         public ActionResult bookingList(string email = "")

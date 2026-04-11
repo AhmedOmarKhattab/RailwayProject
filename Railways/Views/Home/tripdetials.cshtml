@@ -1,173 +1,963 @@
 ﻿@model Railways.Models.bookModel
+
 @{
     Layout = null;
 }
-
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 
 <head>
     <meta charset="utf-8">
-    <title>TRAVELER - Free Travel Website Template</title>
+    <title>تفاصيل الرحلة وحجز التذكرة - نظام السكك الحديدية</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
 
     <!-- Favicon -->
     <link href="~/Content/img/favicon.ico" rel="icon">
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="/Content/FontAwesome/all.min.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="~/Content/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="~/Content/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <!-- Bootstrap RTL -->
+    <link href="/Content/bootstrap.rtl.min.css" rel="stylesheet">
 
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="~/Content/css/style.css" rel="stylesheet">
-    
+    <!-- AOS Animation -->
+    <link href="~/Content/css/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background-color: var(--light-color);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+            .navbar-modern.scrolled {
+                padding: 0.3rem 0;
+                box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .railway-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .logo-icon i {
+                color: white;
+                font-size: 1.8rem;
+            }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+            .logo-text .main-text {
+                font-size: 1.3rem;
+                font-weight: 900;
+                color: var(--dark-color);
+                font-family: 'Cairo', sans-serif;
+            }
+
+            .logo-text .sub-text {
+                font-size: 0.75rem;
+                color: #64748b;
+                font-weight: 600;
+                letter-spacing: 1px;
+            }
+
+        .railway-logo:hover .logo-icon {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .navbar-modern.scrolled .logo-icon {
+            width: 50px;
+            height: 50px;
+        }
+
+        .navbar-modern.scrolled .logo-text .main-text {
+            font-size: 1.1rem;
+        }
+
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 600;
+            margin: 0 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 3px;
+                bottom: -5px;
+                right: 50%;
+                background: var(--gradient-1);
+                transition: all 0.3s ease;
+            }
+
+            .nav-link:hover::after,
+            .nav-link.active::after {
+                width: 100%;
+                right: 0;
+            }
+
+            .nav-link:hover {
+                color: var(--primary-color) !important;
+            }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            background: var(--gradient-1);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+            .page-hero h1 {
+                font-size: 2.8rem;
+                font-weight: 900;
+                margin-bottom: 0.75rem;
+                text-shadow: 2px 2px 20px rgba(0,0,0,0.2);
+            }
+
+            .page-hero p {
+                font-size: 1.15rem;
+                opacity: 0.9;
+            }
+
+        /* ===== MAIN SECTION ===== */
+        .booking-section {
+            padding: 4rem 0 5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        /* ===== TRIP DETAILS CARD ===== */
+        .trip-details-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: all 0.4s ease;
+        }
+
+            .trip-details-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 60px rgba(0,0,0,0.13);
+            }
+
+        .trip-card-header {
+            background: var(--gradient-1);
+            padding: 1.8rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .trip-header-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .trip-header-info h2 {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin: 0 0 0.2rem;
+        }
+
+        .trip-header-info span {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .trip-card-body {
+            padding: 2rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+            .detail-item:hover {
+                border-color: var(--primary-color);
+                background: #eff6ff;
+            }
+
+        .detail-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .icon-blue {
+            background: linear-gradient(135deg,#2563eb,#1e40af);
+        }
+
+        .icon-green {
+            background: linear-gradient(135deg,#10b981,#059669);
+        }
+
+        .icon-amber {
+            background: linear-gradient(135deg,#f59e0b,#d97706);
+        }
+
+        .icon-purple {
+            background: var(--gradient-1);
+        }
+
+        .icon-pink {
+            background: var(--gradient-2);
+        }
+
+        .icon-cyan {
+            background: var(--gradient-3);
+        }
+
+        .detail-text label {
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .detail-text span {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        /* Error message */
+        .error-banner {
+            background: linear-gradient(135deg,#fef2f2,#fee2e2);
+            border: 2px solid #fca5a5;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+            .error-banner i {
+                color: #ef4444;
+                font-size: 1.3rem;
+            }
+
+            .error-banner p {
+                color: #b91c1c;
+                font-weight: 700;
+                margin: 0;
+                font-size: 1rem;
+            }
+
+        /* ===== BOOKING FORM CARD ===== */
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+            .form-card:hover {
+                box-shadow: 0 20px 60px rgba(0,0,0,0.13);
+            }
+
+        .form-card-header {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-card-header-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .form-card-header h4 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        .form-card-header p {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .form-card-body {
+            padding: 2rem;
+        }
+
+        /* Form Fields */
+        .field-group {
+            margin-bottom: 1.3rem;
+        }
+
+            .field-group label {
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: #475569;
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                margin-bottom: 0.45rem;
+            }
+
+                .field-group label i {
+                    color: var(--primary-color);
+                    font-size: 0.9rem;
+                }
+
+            .field-group input {
+                width: 100%;
+                padding: 0.85rem 1.1rem;
+                border: 2px solid #e2e8f0;
+                border-radius: 12px;
+                font-size: 1rem;
+                font-family: 'Tajawal', sans-serif;
+                transition: all 0.2s ease;
+                outline: none;
+                color: var(--dark-color);
+                background: #f8fafc;
+            }
+
+                .field-group input:focus {
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+                    background: white;
+                }
+
+                .field-group input::placeholder {
+                    color: #94a3b8;
+                }
+
+        .fields-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Submit Button */
+        .btn-book {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+            .btn-book:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+            }
+
+        /* Info note */
+        .info-note {
+            background: linear-gradient(135deg,#eff6ff,#dbeafe);
+            border: 2px solid #bfdbfe;
+            border-radius: 14px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+            .info-note i {
+                color: var(--primary-color);
+                font-size: 1.2rem;
+                flex-shrink: 0;
+            }
+
+            .info-note p {
+                color: #1e40af;
+                font-size: 0.88rem;
+                font-weight: 600;
+                margin: 0;
+            }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+            .footer-links li {
+                margin-bottom: 0.8rem;
+                color: rgba(255,255,255,0.7);
+            }
+
+            .footer-links a {
+                color: rgba(255,255,255,0.7);
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+                .footer-links a:hover {
+                    color: white;
+                }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .social-icon:hover {
+                background: var(--primary-color);
+                transform: translateY(-5px);
+                color: white;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+            .scroll-top.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .scroll-top:hover {
+                transform: translateY(-5px);
+            }
+
+        @@media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .fields-row {
+                grid-template-columns: 1fr;
+            }
+
+            .trip-card-body {
+                padding: 1.2rem;
+            }
+
+            .form-card-body {
+                padding: 1.2rem;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
-<div class="container-fluid position-relative nav-bar p-0">
-    <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
-        <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
-            <a href="" class="navbar-brand">
-                <img src="~/img/trianLogo.jpg" width="100" height="100" />
-            </a>
-            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-modern">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
-                <div class="navbar-nav ml-auto py-0">
-                    <a href="~/Home/login" class="nav-item nav-link ">تسجيل خروج</a>
-                    <a href="~/Home/bookingList?email=@Model.email" class="nav-item nav-link">التذاكر المحجوزة</a>
-                    <a href="~/Home/Service?email=@Model.email" class="nav-item nav-link">الخدمات</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="~/Home/Index?email=@Model.email">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/myaccount?email=@Model.email">حساب العميل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/Service?email=@Model.email">الخدمات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/bookingList?email=@Model.email">التذاكر المحجوزة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="~/Home/login">تسجيل خروج</a>
+                    </li>
+                </ul>
+            </div>
+            <a class="navbar-brand ms-auto railway-logo" href="#">
+                <div class="logo-icon">
+                    <i class="fas fa-train"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="main-text">السكك الحديدية</span>
+                    <span class="sub-text">نظام الحجز الإلكتروني</span>
+                </div>
+            </a>
+        </div>
+    </nav>
 
-                    <a href="~/Home/Index?email=@Model.email" class="nav-item nav-link active">الرئيسية</a>
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container" data-aos="fade-up">
+            <h1><i class="fas fa-map-marked-alt me-3"></i>تفاصيل الرحلة</h1>
+            <p>راجع تفاصيل رحلتك واملأ بيانات الحجز</p>
+        </div>
+    </section>
+
+    <!-- Main Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Left: Trip Details + Form -->
+                <div class="col-lg-8">
+
+                    <!-- Trip Details Card -->
+                    <div class="trip-details-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="trip-card-header">
+                            <div class="trip-header-icon">
+                                <i class="fas fa-train"></i>
+                            </div>
+                            <div class="trip-header-info">
+                                <h2>@Model.tripName</h2>
+                                <span><i class="fas fa-info-circle me-1"></i>معلومات الرحلة الكاملة</span>
+                            </div>
+                        </div>
+                        <div class="trip-card-body">
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <div class="detail-icon icon-blue">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <label>تاريخ الذهاب</label>
+                                        <span>@Model.date</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-icon icon-purple">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <label>وقت الرحلة</label>
+                                        <span>@Model.time</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-icon icon-green">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <label>سعر البالغ</label>
+                                        <span>@Model.adultchild جنيه</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-icon icon-amber">
+                                        <i class="fas fa-child"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <label>سعر الطفل</label>
+                                        <span>@Model.childprice جنيه</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-icon icon-pink">
+                                        <i class="fas fa-wheelchair"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <label>سعر ذوي الإعاقة</label>
+                                        <span>@Model.People_determination جنيه</span>
+                                    </div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-icon icon-cyan">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="detail-text">
+                                        <label>حالة الرحلة</label>
+                                        <span>متاحة الآن</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    @if (!string.IsNullOrEmpty(Model.mess))
+                    {
+                        <div class="error-banner" data-aos="fade-up">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p>@Model.mess</p>
+                        </div>
+                    }
+
+                    <!-- Booking Form Card -->
+                    <div class="form-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="form-card-header">
+                            <div class="form-card-header-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div>
+                                <h4>استمارة حجز الرحلة</h4>
+                                <p>يرجى ملء جميع البيانات بشكل صحيح لإتمام الحجز</p>
+                            </div>
+                        </div>
+                        <div class="form-card-body">
+                            <div class="info-note">
+                                <i class="fas fa-info-circle"></i>
+                                <p>تأكد من صحة جميع البيانات قبل الضغط على تأكيد الحجز — لا يمكن التعديل بعد التأكيد</p>
+                            </div>
+
+                            @using (Html.BeginForm("addbook", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                            {
+                                @Html.HiddenFor(x => x.Id)
+                                @Html.HiddenFor(x => x.email)
+                                @Html.HiddenFor(x => x.tripName)
+
+                                <div class="field-group">
+                                    <label><i class="fas fa-user"></i> اسم العميل</label>
+                                    <input name="name" type="text" placeholder="أدخل اسمك الكامل" required />
+                                </div>
+
+                                <div class="fields-row">
+                                    <div class="field-group">
+                                        <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                                        <input name="phone" type="text" placeholder="01XXXXXXXXX" required />
+                                    </div>
+                                    <div class="field-group">
+                                        <label><i class="fas fa-id-card"></i> الرقم القومي</label>
+                                        <input name="idcard" type="text" placeholder="14 رقماً" required />
+                                    </div>
+                                </div>
+
+                                <div class="fields-row">
+                                    <div class="field-group">
+                                        <label><i class="fas fa-users"></i> عدد المسافرين البالغين</label>
+                                        <input name="adultage" type="number" min="0" placeholder="0" required />
+                                    </div>
+                                    <div class="field-group">
+                                        <label><i class="fas fa-child"></i> عدد المسافرين الأطفال</label>
+                                        <input name="kideage" type="number" min="0" placeholder="0" required />
+                                    </div>
+                                </div>
+
+                                <div class="field-group">
+                                    <label><i class="fas fa-envelope"></i> البريد الإلكتروني للحساب</label>
+                                    <input name="email" type="email" placeholder="example@email.com" required />
+                                </div>
+
+                                <button type="submit" class="btn-book">
+                                    <i class="fas fa-check-circle"></i> تأكيد الحجز
+                                </button>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Sidebar Summary -->
+                <div class="col-lg-4">
+                    <div style="position:sticky; top:100px;">
+
+                        <!-- Price Summary Card -->
+                        <div class="trip-details-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="trip-card-header" style="background: linear-gradient(135deg,#10b981,#059669);">
+                                <div class="trip-header-icon">
+                                    <i class="fas fa-receipt"></i>
+                                </div>
+                                <div class="trip-header-info">
+                                    <h2 style="font-size:1.2rem;">ملخص الأسعار</h2>
+                                    <span>تفاصيل تكلفة الرحلة</span>
+                                </div>
+                            </div>
+                            <div class="trip-card-body">
+                                <div style="display:flex; flex-direction:column; gap:.8rem;">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; background:#f8fafc; border-radius:12px;">
+                                        <span style="color:#64748b; font-size:.9rem; font-weight:600;">تذكرة البالغ</span>
+                                        <span style="color:#1e293b; font-weight:700;">@Model.adultchild جنيه</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; background:#f8fafc; border-radius:12px;">
+                                        <span style="color:#64748b; font-size:.9rem; font-weight:600;">تذكرة الطفل</span>
+                                        <span style="color:#1e293b; font-weight:700;">@Model.childprice جنيه</span>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; padding:.8rem 1rem; background:#f8fafc; border-radius:12px;">
+                                        <span style="color:#64748b; font-size:.9rem; font-weight:600;">ذوو الإعاقة</span>
+                                        <span style="color:#1e293b; font-weight:700;">@Model.People_determination جنيه</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Help Card -->
+                        <div class="trip-details-card mt-3" data-aos="fade-up" data-aos-delay="300">
+                            <div class="trip-card-header" style="background: linear-gradient(135deg,#f59e0b,#d97706);">
+                                <div class="trip-header-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <div class="trip-header-info">
+                                    <h2 style="font-size:1.2rem;">تحتاج مساعدة؟</h2>
+                                    <span>فريقنا جاهز دائماً</span>
+                                </div>
+                            </div>
+                            <div class="trip-card-body">
+                                <div style="display:flex; flex-direction:column; gap:.6rem;">
+                                    <p style="color:#64748b; font-size:.88rem; line-height:1.7; margin:0 0 .8rem;">
+                                        إذا واجهت أي مشكلة أثناء الحجز تواصل معنا عبر:
+                                    </p>
+                                    <div style="display:flex; align-items:center; gap:.6rem; color:#1e293b; font-weight:700; font-size:.95rem;">
+                                        <i class="fas fa-phone" style="color:#2563eb;"></i> 01229812009
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:.6rem; color:#1e293b; font-weight:700; font-size:.95rem;">
+                                        <i class="fas fa-envelope" style="color:#2563eb;"></i> info@railway.com
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="0">
+                    <h4>عن الموقع</h4>
+                    <p style="color:rgba(255,255,255,0.7); line-height:1.9;">
+                        نظام حديث ومتطور لحجز تذاكر القطارات والسكك الحديدية بسهولة وأمان.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="100">
+                    <h4>روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="~/Home/Index?email=@Model.email">الرئيسية</a></li>
+                        <li><a href="~/Home/Service?email=@Model.email">الخدمات</a></li>
+                        <li><a href="~/Home/bookingList?email=@Model.email">حجوزاتي</a></li>
+                        <li><a href="~/Home/myaccount?email=@Model.email">حسابي</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="200">
+                    <h4>تواصل معنا</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2"></i> info@railway.com</li>
+                        <li><i class="fas fa-phone me-2"></i> 01229812009</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> القاهرة، مصر</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-section" data-aos="fade-up" data-aos-delay="300">
+                    <h4>ساعات العمل</h4>
+                    <ul class="footer-links">
+                        <li>السبت - الخميس: 8:00 ص - 10:00 م</li>
+                        <li>الجمعة: 10:00 ص - 8:00 م</li>
+                        <li>خدمة العملاء: 24/7</li>
+                    </ul>
                 </div>
             </div>
-        </nav>
+            <div class="footer-bottom mt-4">
+                <p>&copy; 2026 نظام حجز تذاكر السكك الحديدية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
     </div>
-</div>
 
-<!-- Booking Start -->
-<div class="container-fluid booking mt-5 pb-5">
-    <div class="container pb-5">
+    <!-- Bootstrap Bundle JS -->
+    <script src="~/Content/bootstrap.bundle.min.js"></script>
 
-    </div>
-</div>
-<!-- Booking End -->
-<!-- Blog Start -->
-<div class="container-fluid py-5">
-    <div class="container py-5">
-        <div class="row">
-            <div class="col-lg-12">
-                <!-- Blog Detail Start -->
-                <div class="pb-3">
+    <!-- AOS Animation JS -->
+    <script src="~/Content/js/aos.js"></script>
 
-                    <div class="bg-white mb-3" style="padding: 30px;">
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
 
-                        <h2 align="right" class="mb-3">@Model.tripName</h2>
-                        <h4 align="right" class="mb-3">@Model.date  تاريخ الذهاب   </h4>
-                        <h4 align="right" class="mb-3">    الوقت  @Model.time</h4>
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar-modern');
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('show');
+            }
+        });
 
-                        <h4 align="right" class="mb-3">@Model.adultchild   سعر الرحلة للبالغ   </h4>
-                        <h4 align="right" class="mb-3">@Model.childprice  سعر للطفل   </h4>
+        document.getElementById('scrollTop').addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
 
-                        <h4 align="right" class="mb-3">@Model.People_determination  سعر الرحلة لذو الاعاقة   </h4>
-
-
-                        <p>
-
-                        </p>
-
-                    </div>
-                </div>
-                <h1 align="center" style="color:red">@Model.mess</h1>
-                @using (Html.BeginForm("addbook", "Home", FormMethod.Post, new { name = "ss", enctype = "multipart/form-data" }))
-                {
-                    @Html.HiddenFor(x => x.Id)
-                    @Html.HiddenFor(x => x.email)
-                    @Html.HiddenFor(x => x.tripName)
-
-                    <div class="bg-white mb-3" style="padding: 30px;" dir="rtl">
-                        <h4 align="center" class="text-uppercase mb-4" style="letter-spacing: 5px;">أستمار حجز الرحلة</h4>
-                        <form dir="rtl">
-                            <div class="form-group">
-                                <p align="right">اسم العميل  </p>
-                                <input name="name" type="text" class="form-control" id="name" required>
-                            </div>
-                            <div class="form-group">
-                                <p align="right">رقم الهاتف  </p>
-                                <input name="phone" type="text" class="form-control" id="email" required>
-                            </div>
-                            <div class="form-group">
-                                <p align="right">الرقم القومى  </p>
-                                <input name="idcard" type="text" class="form-control" id="website" required>
-                            </div>
-
-                            <div class="form-group">
-                                <p align="right">عدد المسافرين البالغين  </p>
-                                <input name="adultage" type="number" class="form-control" id="website" required>
-                            </div>
-                            <div class="form-group">
-                                <p align="right">عدد المسافرين الاطفال  </p>
-                                <input name="kideage" type="number" class="form-control" id="website" required>
-                            </div>
-                            <div class="form-group">
-                                <p align="right">ادخل الايميل الخاص بالحساب  </p>
-                                <input name="email" type="email" class="form-control" id="website" required>
-                            </div>
-                            <div class="form-group mb-0">
-                                <input type="submit" value="تأكيد الحجز"
-                                       class="btn btn-primary font-weight-semi-bold py-2 px-3">
-                            </div>
-                        </form>
-                    </div>
-                    <!-- Comment Form End -->
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 992) {
+                    navbarCollapse.classList.remove('show');
                 }
-            </div>
-
-            <hr />
-        
-           
-                <!-- Comment Form End -->
-         
-
-        </div>
-    </div>
-</div>
-<!-- Blog End -->
-
-
-<div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
-    <div class="row">
-        <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
-            <p class="m-0 text-white-50">
-              
-            </p>
-        </div>
-        <div class="col-lg-6 text-center text-md-right">
-            <p class="m-0 text-white-50">
-              
-            </p>
-        </div>
-    </div>
-</div>
-<!-- Footer End -->
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-<script src="lib/easing/easing.min.js"></script>
-<script src="lib/owlcarousel/owl.carousel.min.js"></script>
-<script src="lib/tempusdominus/js/moment.min.js"></script>
-<script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
-<script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
-
-<!-- Contact Javascript File -->
-<script src="mail/jqBootstrapValidation.min.js"></script>
-<script src="mail/contact.js"></script>
-
-<!-- Template Javascript -->
-<script src="js/main.js"></script>
+            });
+        });
+    </script>
+</body>
+</html>
